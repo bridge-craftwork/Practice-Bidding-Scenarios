@@ -236,11 +236,25 @@ oRange = hcp(east)<15
 # with 20+ over a major it jump-cuebids, which this scenario leaves out)
 iRange = losers(south)<8 and hcp(south)>9 and hcp(south)<20
 
-# Over a minor is where it differs from Ghestem, so deal those a little more often
-minorBoost = (oC or oD) or hascard(west,2C) or hascard(west,3C)
+# Level by East's opening. Over a minor is where it differs from Ghestem,
+# so minors get twice the share of majors: 1C 1/3, 1D 1/3, 1H 1/6, 1S 1/6.
+HandType_C = oC
+HandType_D = oD
+HandType_H = oH
+HandType_S = oS
+
+HandType_C_Share = 2
+HandType_D_Share = 2
+HandType_H_Share = 1
+HandType_S_Share = 1
+
+### BEGIN GENERATED LEVELING ###
+noLeveling = 1
+levelTheDeal = noLeveling
+### END GENERATED LEVELING ###
 
 ### Now do it
-pTwoSuiter and oRange and iRange and minorBoost
+pTwoSuiter and oRange and iRange and levelTheDeal
 
 
 action printoneline,
