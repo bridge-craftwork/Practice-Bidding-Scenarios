@@ -43,39 +43,39 @@ sDs = nD and top3(north,diamonds)>1 and diamonds(south)>3
 sCs = nC and top3(north,clubs)>1    and clubs(south)>4
 sRaises = (sSs or sHs or sDs or sCs) and shape(south,any 0xxx+any 1xxx)
 
-# East's longest suit for competing
-sEast = spades(east)
-hEast = hearts(east)
-dEast = diamonds(east)
-cEast = clubs(east)
-eS = sEast>=hEast and sEast>=dEast and sEast>=cEast
-eH = not eS and hEast>=dEast and hEast>=cEast
-eD = not eS and not eH and dEast>=cEast
-eC = not eS and not eH and not eD
+# West's longest suit for competing
+sWest = spades(west)
+hWest = hearts(west)
+dWest = diamonds(west)
+cWest = clubs(west)
+wS = sWest>=hWest and sWest>=dWest and sWest>=cWest
+wH = not wS and hWest>=dWest and hWest>=cWest
+wD = not wS and not wH and dWest>=cWest
+wC = not wS and not wH and not wD
 
-# Calculate East's Rank
-eRS = eS ? 4 : 0
-eRH = eH ? 3 : 0
-eRD = eD ? 2 : 0
-eRC = eC ? 1 : 0
-eastRank = eRS+eRH+eRD+eRC
+# Calculate West's Rank
+wRS = wS ? 4 : 0
+wRH = wH ? 3 : 0
+wRD = wD ? 2 : 0
+wRC = wC ? 1 : 0
+westRank = wRS+wRH+wRD+wRC
 
-#West has support for East's longest suit
-wSs = eS and top3(east,spades)>1   and spades(west)>3
-wHs = eH and top3(east,hearts)>1   and hearts(west)>3
-wDs = eD and top3(east,diamonds)>1 and diamonds(west)>3
-wCs = eC and top3(east,clubs)>1    and clubs(west)>3
+#East has support for West's longest suit
+eSs = wS and top3(west,spades)>1   and spades(east)>3
+eHs = wH and top3(west,hearts)>1   and hearts(east)>3
+eDs = wD and top3(west,diamonds)>1 and diamonds(east)>3
+eCs = wC and top3(west,clubs)>1    and clubs(east)>3
 
-eBids1 = eastRank>northRank and hcp(east)>7 and shape(east,any 51xx+any 50xx)
-eJumps = eastRank>northRank and hcp(east)>5 and hcp(east)<10 and shape(east,any 61xx+any 60xx)
-eBids2 = eastRank<northRank and hcp(east)>10 and shape(east,any 61xx+any 60xx+any 51xx+any 50xx)
+wBids1 = westRank>northRank and hcp(west)>7 and shape(west,any 51xx+any 50xx)
+wJumps = westRank>northRank and hcp(west)>5 and hcp(west)<10 and shape(west,any 61xx+any 60xx)
+wBids2 = westRank<northRank and hcp(west)>10 and shape(west,any 61xx+any 60xx+any 51xx+any 50xx)
 
 nOpens = hcp(north)>11 and not nt and (nC or nD or nH or nS)
-eBids  = (eBids1 or eJumps or eBids2)
+wBids  = (wBids1 or wJumps or wBids2)
 sInvites = sRaises and hcp(south)>11
-wRaises = hcp(west)>1 and (wSs or wHs or wDs or wCs) and shape(west,any 0xxx+any 1xxx)
+eRaises = hcp(east)>1 and (eSs or eHs or eDs or eCs) and shape(east,any 0xxx+any 1xxx)
 
-nOpens and eBids and sInvites and wRaises and (hcp(north) + hcp(south))>25
+nOpens and wBids and sInvites and eRaises and (hcp(north) + hcp(south))>25
 
 action
 average "HCP N  " hcp(north),
