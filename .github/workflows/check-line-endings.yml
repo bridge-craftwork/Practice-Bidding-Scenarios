@@ -1,0 +1,34 @@
+name: Check line endings
+
+# Every text file is stored with LF line endings (see .gitattributes). Git
+# normalizes CRLF on commit, but a file can still arrive with CRLF through
+# the GitHub web editor or an upload, or from a commit made before the
+# attributes applied. Fail on any such file, and say how to fix it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find text files stored with CRLF
+        run: |
+          # git ls-files --eol: "i/<index eol> w/<worktree eol> attr/<attrs> <tab><path>".
+          # Files marked -text (the .bbsa cards) are exempt.
+          bad=$(git ls-files --eol | awk -F'\t' '
+            { split($1, f, " +") }
+            (f[1] == "i/crlf" || f[1] == "i/mixed") && $1 !~ /attr\/-text/ { print $2 }')
+          if [ -n "$bad" ]; then
+            echo "These files are stored with CRLF line endings:"
+            echo "$bad" | sed 's/^/  /'
+            echo
+            echo "Fix: git add --renormalize . && git commit -m 'Normalize line endings'"
+            exit 1
+          fi
+          echo "All text files use LF line endings."

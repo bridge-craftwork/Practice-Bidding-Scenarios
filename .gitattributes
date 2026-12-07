@@ -1,0 +1,18 @@
+# Store every text file with LF line endings, whatever the committer's
+# platform or core.autocrlf setting. Git converts CRLF to LF on commit.
+# Checked by .github/workflows/check-line-endings.yml.
+* text=auto eol=lf
+
+# BBA convention cards are Windows files read by BBA as they are: leave them
+# byte-for-byte alone.
+*.bbsa -text
+
+# Binary formats, so auto-detection never guesses wrong.
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.gif  binary
+*.ico  binary
+*.zip  binary
+*.vsix binary
+*.onnx binary
