@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "tier": "release",
-  "generatedAtCommit": "299ad6d46583eb448f8e165d6df5da57b2820f1f",
+  "generatedAtCommit": "58dbc8fa957ab14aceec3620a8a865ef48143bbb",
   "sources": {
     "layout": "btn/-button-layout-release.txt",
     "dlr": "dlr",
@@ -1661,6 +1661,23 @@
       "type": "row",
       "buttons": [
         {
+          "name": "Ghestem",
+          "color": null,
+          "width": "50%",
+          "grouped": false
+        },
+        {
+          "name": "Michaels_Precise",
+          "color": null,
+          "width": "50%",
+          "grouped": false
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "buttons": [
+        {
           "name": "Balancing",
           "color": null,
           "width": "50%",
@@ -2207,7 +2224,10 @@
           "grouped": false
         },
         {
-          "name": "---"
+          "name": "Mathe",
+          "color": null,
+          "width": "50%",
+          "grouped": false
         }
       ]
     },
@@ -5820,6 +5840,30 @@
       "missing": false,
       "dlr": "dlr/Michaels_and_Unusual.dlr"
     },
+    "Ghestem": {
+      "buttonText": "Ghestem",
+      "chat": "\\n--- Ghestem\\nTwo-suited overcalls: 5-5 or better, 8-13 HCP. With a stronger hand, double first.\\nAfter a 1-level suit opening, of the three unbid suits:\\n  • 2NT = the two lowest\\n  • 3!C = the two highest\\n  • Cuebid = the highest and the lowest\\nOver 1!S: 2NT = !C+!D, 3!C = !H+!D, 2!S = !H+!C\\nOver 1!H: 2NT = !C+!D, 3!C = !S+!D, 2!H = !S+!C\\nOver 1!D: 2NT = !C+!H, 3!C = !S+!H, 2!D = !S+!C\\nOver 1!C: 2NT = !D+!H, 3!C = !S+!H, 2!C = !S+!D\\nUnlike Michaels, every two-suiter has its own bid, so partner always knows both suits.\\nWBridge5 plays a variant over minor openings: see Michaels Precise.\\nhttps://en.wikipedia.org/wiki/Ghestem\\n",
+      "alias": "Ghestem",
+      "gibWorks": false,
+      "bbaWorks": true,
+      "conventionCardNS": "21GF-Ghestem",
+      "conventionCardEW": "21GF-GIB",
+      "skills": [],
+      "missing": false,
+      "dlr": "dlr/Ghestem.dlr"
+    },
+    "Michaels_Precise": {
+      "buttonText": "Michaels Precise",
+      "chat": "\\n--- Michaels Precise (Michaels precises), as played by WBridge5\\nTwo-suited overcalls: 5-5 or better, 10+ HCP (more when vulnerable), no upper limit.\\nOver a major it is the same as Ghestem:\\n  • Over 1!S: 2NT = !C+!D, 3!C = !H+!D, 2!S = !H+!C\\n  • Over 1!H: 2NT = !C+!D, 3!C = !S+!D, 2!H = !S+!C\\nOver a minor, 2!D shows the majors and the jump cuebid shows !S + the other minor:\\n  • Over 1!D: 2NT = !C+!H, 2!D = !H+!S, 3!D = !S+!C\\n  • Over 1!C: 2NT = !D+!H, 2!D = !H+!S, 3!C = !S+!D  (2!C is natural)\\nBBA does not play this, so there are no bidding sheets; practise it with a partner or against WBridge5.\\nCompare: Ghestem.\\n",
+      "alias": "MichaelsPrecise",
+      "gibWorks": false,
+      "bbaWorks": false,
+      "conventionCardNS": "21GF-Ghestem",
+      "conventionCardEW": "21GF-GIB",
+      "skills": [],
+      "missing": false,
+      "dlr": "dlr-leveled/Michaels_Precise.dlr"
+    },
     "Balancing": {
       "buttonText": "Balancing (Lev)",
       "chat": "\\n--- After LHO opening is passed to you...\\n• Pass\\n• Overcall a suit (7-17 at the 1-level, 11-17 at the 2 level)\\n• Balancing NT (11-15)\\n• Take-out Double (10+ short in opener's suit w/at least 3 cards in each unbid suit)\\n• Jump Overcall (15-17 w/good 6-card suit)\\n• Too Strong to Overcall (18+) -- start with double\\n• Two-Suits -- cue bid\\n• 2NT -- 20-21\\nThis scenario attempts to offer all options with about the same frequency.\\n",
@@ -6576,6 +6620,20 @@
       ],
       "missing": false,
       "dlr": "dlr/CRASH.dlr"
+    },
+    "Mathe": {
+      "buttonText": "Mathe",
+      "chat": "\\n--- Mathe over Strong 1!C\\nAfter East opens an artificial 1!C (Precision, 16+ HCP), South can show:\\n• X    = both majors, 4-4 or better\\n• 1NT  = both minors, 4-4 or better\\n• 1!D, 1!H, 1!S = natural, 5+ cards\\nPartner (advancer) normally pulls X or 1NT to the better of the advertised\\nsuits; a new suit is natural. Show a 4-4 two-suiter only at favorable\\nvulnerability -- otherwise be 5-4 or better.\\nNOTE:  GIB does NOT play this!\\nhttps://www.bridgebum.com/mathe_1c.php\\n",
+      "alias": "Mathe",
+      "gibWorks": false,
+      "bbaWorks": true,
+      "conventionCardNS": "21GF-DEFAULT",
+      "conventionCardEW": "Precision",
+      "skills": [
+        "competitive_bidding/mathe"
+      ],
+      "missing": false,
+      "dlr": "dlr-leveled/Mathe.dlr"
     },
     "Support_Double": {
       "buttonText": "Support Double",
@@ -18759,19 +18817,16 @@
       "Bust_Over_Strong_2C",
       "Found_Endplay",
       "Found_Rabbis_Rule",
-      "Ghestem",
       "Lebensohl2",
-      "Mathe",
-      "Michaels_Precise",
       "Optimistic_Minimum",
       "Reversed_Splinters_By_Opener",
       "TEST"
     ]
   },
   "counts": {
-    "referenced": 343,
-    "scenarios": 343,
+    "referenced": 346,
+    "scenarios": 346,
     "missing": 0,
-    "orphans": 10
+    "orphans": 7
   }
 }
