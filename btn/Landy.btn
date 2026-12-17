@@ -1,0 +1,55 @@
+# alias: Landy
+# button-text: Landy
+# gib-works: false
+# bba-works: true
+# auction-filter: Note...:Landy
+# convention-card-ns: 21GF-Landy
+# convention-card-ew: 21GF-GIB
+
+/*@chat
+--- Landy: 2!C over their 1NT shows both majors
+East opens 1NT (15-17). South overcalls 2!C with both majors:
+5-4 with 11+ HCP, or 5-5 or better with 8+ HCP.
+Advancer (North) picks a major:
+  • 2!D = no preference; asks overcaller to bid the longer major
+  • 2!H / 2!S = to play
+  • 3!H / 3!S = invitational
+  • 2NT = forcing enquiry, game interest
+  • Pass = long clubs, weak
+https://en.wikipedia.org/wiki/Landy_convention
+@chat*/
+
+/*
+Landy: East opens 1NT, South has both majors.
+*/
+dealer east
+
+# Define East's 1N Opener
+# GIB opens 1N w/15-17 HCP or 15-16 and a 5-card major
+ntP = hcp(east) + shape(east,5xxx+x5xx)
+nt1 = shape(east, any 5332+any 4432+any 4333) and hcp(east)>14 and ntP<18
+# GIB does not open with 5422 and a 5-card major
+# GIB does not open with 5422 and the strength to reverse
+nt2 = shape(east, 4252+4225+2452+2425+2254+2245) and hcp(east)>14 and hcp(east)<17
+gibNT = nt1 or nt2
+
+# South has both majors, 5-4 or better
+s54 = shape(south, 54xx+45xx)
+s55 = shape(south, 55xx+65xx+56xx+66xx+64xx+46xx+75xx+57xx)
+sMajors = s54 or s55
+
+# South has the values to compete. BBA (tested 2026-12-07) bids Landy on most
+# 5-4 hands only from 11 HCP, but on 5-5 hands from 8 HCP.
+sRange = hcp(south)<16 and ((s55 and hcp(south)>7) or (s54 and hcp(south)>10))
+
+### Now do it
+gibNT and sMajors and sRange
+
+
+action
+
+average "5-4 majors   " 100 * s54,
+average "5-5 or more  " 100 * s55,
+
+frequency "South HCP " (hcp(south), 8, 15),
+frequency "North HCP " (hcp(north), 0, 16),

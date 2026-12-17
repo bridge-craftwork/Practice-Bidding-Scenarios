@@ -1,0 +1,60 @@
+# alias: AcolTwoBids
+# button-text: Acol Two Bids
+# gib-works: false
+# bba-works: false
+# auction-filter: Auction.....\n2[DHS]
+# convention-card-ns: 21GF-DEFAULT
+# convention-card-ew: 21GF-GIB
+
+/*@chat
+--- Acol Two Bids: strong 2!D, 2!H and 2!S
+2!D, 2!H and 2!S show a strong hand with about 8 playing tricks and a good suit,
+too strong for a 1-level opening but not strong enough for 2!C. Forcing for one round.
+Responses:
+  • 2NT = negative, a weak hand
+  • Raise = positive, with support
+  • New suit = positive, a good 5-card suit
+2!C is still the strongest opening, game forcing.
+BBA does not open strong natural twos, so there are no bidding sheets; practise it with a partner.
+https://en.wikipedia.org/wiki/Acol#Acol_two-bids
+@chat*/
+
+# Acol strong two bids
+dealer south
+
+#include "script/Calm-Opponents"
+# Defines calmOpps
+
+# A good suit: 3 of the top 5 honors
+gS = spades(south)>4   and top5(south,spades)>2
+gH = hearts(south)>4   and top5(south,hearts)>2
+gD = diamonds(south)>4 and top5(south,diamonds)>2
+gC = clubs(south)>4    and top5(south,clubs)>2
+
+# The opening suit: the longest of diamonds, hearts and spades (higher-ranking when equal),
+# and clubs no longer
+oS = gS and spades(south)>=hearts(south) and spades(south)>=diamonds(south) and spades(south)>=clubs(south)
+oH = gH and not oS and hearts(south)>=diamonds(south) and hearts(south)>=clubs(south)
+oD = gD and not (oS or oH) and diamonds(south)>=clubs(south)
+
+# One-suiter (6+ cards) or two-suiter (5-5 or better)
+oneSuit = shape(south, any 6xxx +any 7xxx +any 8xxx)
+twoSuit = shape(south, any 55xx +any 65xx +any 66xx +any 75xx)
+
+# Strong but not a 2C opening: about 8 playing tricks
+sRange = hcp(south)>15 and hcp(south)<22 and losers(south)<5
+
+### Now do it
+(oS or oH or oD) and (oneSuit or twoSuit) and sRange and calmOpps
+
+
+action
+
+average "2S   " 100 * oS,
+average "2H   " 100 * oH,
+average "2D   " 100 * oD,
+average "One-suiter " 100 * oneSuit,
+average "Two-suiter " 100 * twoSuit,
+
+frequency "South HCP " (hcp(south), 16, 21),
+frequency "North HCP " (hcp(north), 0, 15),

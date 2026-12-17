@@ -1,0 +1,49 @@
+# alias: GarbageStayman
+# button-text: Garbage Stayman
+# gib-works: true
+# bba-works: true
+# auction-filter: Auction.....\n1N.* Pass.* 2C.* (Pass|X)\n2[DHS].* Pass +Pass
+# convention-card-ns: 21GF-GarbageStayman
+# convention-card-ew: 21GF-GIB
+
+/*@chat
+--- Garbage Stayman: bid 2!C on a weak hand and pass any answer
+South opens 1NT (15-17). North has a weak hand (0-6 HCP), short clubs,
+and length in both majors and diamonds, e.g. 4-4-4-1, 4-4-5-0, 4-3-5-1 or 3-4-5-1.
+North bids 2!C and passes whatever opener answers:
+  • 2!D - North passes; diamonds is a fit
+  • 2!H / 2!S - North passes; the major is a fit
+A contract at the 2 level in a fit plays better than 1NT opposite a weak, short-suited hand.
+https://www.bridgebum.com/garbage_stayman.php
+@chat*/
+
+# Garbage Stayman
+dealer south
+
+# Import 1NT opening definition for South
+#include "script/Define-1N"
+# Defines NT, ntPoints, ntMin, ntAvg, ntMax
+
+
+# No calm-opponents rule: opposite a weak North, East-West hold about 20 HCP, so
+# requiring both to be quiet made the deal 60 times rarer (too slow for BBO).
+# North: weak, at most one club, 3+ in each major (7+ together), 4+ diamonds,
+# and no 5-card major (that hand would transfer instead)
+# With 7 HCP and a fit, BBA usually invites instead of passing (tested 2026-12-07)
+nWeak   = hcp(north)<7
+nShape  = clubs(north)<2 and spades(north)>2 and hearts(north)>2 and spades(north)<5 and hearts(north)<5 and spades(north)+hearts(north)>6 and diamonds(north)>3
+nHand   = nWeak and nShape
+
+# disallow 14-point hands that might open with 5-card minor:
+true15to17 = hcp(south)>14 and hcp(south)<18
+
+condition NT and nHand and true15to17
+
+action
+
+average "4-4 majors   " 100 * (spades(north)==4 and hearts(north)==4),
+average "4-3 / 3-4    " 100 * (spades(north)+hearts(north)==7),
+average "Void in clubs" 100 * (clubs(north)==0),
+
+frequency "HCP South " (hcp(south), 15, 17),
+frequency "HCP North " (hcp(north), 0, 7),
