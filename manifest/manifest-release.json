@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "tier": "release",
-  "generatedAtCommit": "9f27446174d9b2475e2b1584bffb78c4d25197a6",
+  "generatedAtCommit": "0709706120871d1f97f5661ca03432d7adc52429",
   "sources": {
     "layout": "btn/-button-layout-release.txt",
     "dlr": "dlr",
@@ -2109,6 +2109,20 @@
           "color": null,
           "width": "50%",
           "grouped": false
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "buttons": [
+        {
+          "name": "Opps_Open_1N_10-13",
+          "color": null,
+          "width": "50%",
+          "grouped": false
+        },
+        {
+          "name": "---"
         }
       ]
     },
@@ -6494,6 +6508,18 @@
       ],
       "missing": false,
       "dlr": "dlr-leveled/Multi_Landy.dlr"
+    },
+    "Opps_Open_1N_10-13": {
+      "buttonText": "Opps Open 1N 10-13",
+      "chat": "\\n--- We compete over the opponents' weak 1NT opening\\nEast has a semi-balanced hand with 10-13 HCP and not 5/4 in the majors\\nSouth has at least a borderline hand for competing, one of:\\n  • 14+ HCP, any shape\\n  • 8+ HCP with a decent 6+ card suit\\n  • 8+ HCP with 5/4 or better in !H and !S\\n  • 8+ HCP with 5/5 or better in any two suits\\n  • 10+ HCP with a decent 5-card major and a 4-card minor\\n",
+      "alias": "OppsOpen1NT10to13",
+      "gibWorks": false,
+      "bbaWorks": false,
+      "conventionCardNS": "21GF-DEFAULT",
+      "conventionCardEW": "Precision",
+      "skills": [],
+      "missing": false,
+      "dlr": "dlr/Opps_Open_1N_10-13.dlr"
     },
     "Meckwell": {
       "buttonText": "Meckwell (Lev)",
@@ -18818,16 +18844,15 @@
       "Found_Endplay",
       "Found_Rabbis_Rule",
       "Lebensohl2",
-      "Opps_Open_1N_10-13",
       "Optimistic_Minimum",
       "Reversed_Splinters_By_Opener",
       "TEST"
     ]
   },
   "counts": {
-    "referenced": 346,
-    "scenarios": 346,
+    "referenced": 347,
+    "scenarios": 347,
     "missing": 0,
-    "orphans": 8
+    "orphans": 7
   }
 }
