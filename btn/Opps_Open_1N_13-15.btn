@@ -9,7 +9,7 @@
 /*@chat
 --- We compete over the opponents' weak 1NT opening
 Select the Adv GIBBO Prec robot for East and West. It plays a 13-15 1NT
-East has a semi-balanced hand with 13-15 HCP and no 5-card major
+East has a balanced hand with 13-15 HCP and no 5-card major
 South has at least a borderline hand for competing, one of:
   • 14+ HCP, any shape
   • 8+ HCP with a decent 6+ card suit
@@ -21,8 +21,8 @@ South has at least a borderline hand for competing, one of:
 produce 1000
 dealer east
 
-# East has a semi-balanced hand with 13-15 HCP and no 5-card major
-weakNT = shape(east,any 4333 +any 4432 +any 5332 +any 5422 -5xxx -x5xx)
+# East has a balanced hand with 13-15 HCP and no 5-card major
+weakNT = shape(east,any 4333 +any 4432 +any 5332 -any 5422 -5xxx -x5xx)
      and hcp(east)>12 and hcp(east)<16
 
 # South's decent suits have at least 2 of the top 5 honors
